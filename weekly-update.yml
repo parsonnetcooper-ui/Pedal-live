@@ -1,0 +1,33 @@
+name: 🌸 PETAL Weekly Auto-Update
+
+on:
+  schedule:
+    # Every Sunday at 9am UTC (4am Dallas time)
+    - cron: '0 9 * * 0'
+  # Also lets you trigger it manually from GitHub
+  workflow_dispatch:
+
+jobs:
+  update-products:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run PETAL updater
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          GROQ_KEY: ${{ secrets.GROQ_KEY }}
+        run: node petal-updater.js
+
+      - name: Done
+        run: echo "🌸 PETAL updated successfully at $(date)"

@@ -1,0 +1,13 @@
+{
+  "name": "petal-auto-updater",
+  "version": "1.0.0",
+  "description": "Auto-updates PETAL fashion site with AI-generated drops weekly",
+  "main": "petal-updater.js",
+  "scripts": {
+    "update": "node petal-updater.js",
+    "start": "node petal-updater.js"
+  },
+  "dependencies": {
+    "node-fetch": "^3.3.2"
+  }
+}
